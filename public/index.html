@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Forma — Creative studio</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/three/three.module.js",
+          "three/addons/": "/addons/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <aside>
+      <header>
+        <b class="logo">✳</b> Forma
+        <button id="close" aria-label="Close menu">×</button>
+      </header>
+      <button id="new">＋　New chat</button
+      ><button id="workflows">◇　Saved workflows</button>
+      <button id="library">▧　Local gallery</button>
+      <h4>Recent chats</h4>
+      <nav></nav>
+      <button id="account">◎　Sign in</button>
+    </aside>
+    <main>
+      <div class="bar">
+        <button id="menu" aria-label="Menu">☰</button
+        ><strong>Creative studio</strong
+        ><select id="mode" aria-label="Generation provider"></select
+        ><button id="theme" title="Change theme">◐</button>
+      </div>
+      <section>
+        <div id="thread" aria-live="polite"></div>
+        <div id="home">
+          <div class="star">✳</div>
+          <h1>What will you <i>create?</i></h1>
+        </div>
+        <form id="composer">
+          <div id="ref" hidden>
+            <img id="thumb" alt="Reference" hidden />
+            <input
+              id="url"
+              type="url"
+              placeholder="https://… image or video URL"
+            /><span id="filename"></span
+            ><button type="button" id="clear">×</button>
+          </div>
+          <textarea
+            maxlength="4000"
+            aria-label="Prompt"
+            placeholder="Describe an idea or attach a reference to edit…"
+            required
+          ></textarea>
+          <div class="controls">
+            <button
+              type="button"
+              id="attach"
+              title="Upload a reference"
+              aria-label="Upload reference"
+            >
+              ＋</button
+            ><input
+              type="file"
+              hidden
+              accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"
+            />
+            <button
+              type="button"
+              id="link"
+              title="Reference URL"
+              aria-label="Attach URL"
+            >
+              ↗
+            </button>
+            <select id="kind" aria-label="Output">
+              <option>Image</option>
+              <option>Video</option>
+              <option>Audio</option>
+              <option>3D</option>
+            </select>
+            <select id="model" aria-label="Model">
+              <option value="">Auto model</option>
+            </select>
+            <select id="ratio" aria-label="Aspect ratio">
+              <option>16:9</option>
+              <option>1:1</option>
+              <option>9:16</option>
+            </select>
+            <button
+              id="save"
+              type="button"
+              title="Save workflow"
+              aria-label="Save workflow"
+            >
+              ☆
+            </button>
+            <button id="send" title="Send prompt" aria-label="Send prompt">
+              ↑
+            </button>
+          </div>
+        </form>
+        <div id="notice" role="status"></div>
+        <div id="ideas">
+          <div class="row">
+            <strong>Start with an idea</strong
+            ><button id="shuffle">⟳　Shuffle</button>
+          </div>
+          <div id="cards"></div>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <button id="dismiss" aria-label="Close">×</button>
+      <div id="dialog"></div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

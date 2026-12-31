@@ -1,0 +1,727 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #fbfaf7;
+  --rail: #f2f1ec;
+  --paper: white;
+  --ink: #252722;
+  --sub: #686962;
+  --line: #dfdfd8;
+  --color: #be4725;
+  --orange: #f36539;
+  color-scheme: light;
+}
+.dark {
+  --bg: #171816;
+  --rail: #11120f;
+  --paper: #222320;
+  --ink: #f6f3eb;
+  --sub: #b1b2a9;
+  --line: #393a35;
+  --color: #ff9060;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  display: flex;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.5 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+button,
+input,
+select,
+textarea {
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 9px;
+  border-radius: 10px;
+  max-width: 100%;
+}
+button,
+select {
+  cursor: pointer;
+  transition: 0.15s;
+}
+button:hover,
+nav .active,
+select:hover {
+  background: var(--line);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+aside {
+  background: var(--rail);
+  width: 238px;
+  padding: 24px 16px;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-right: 1px solid var(--line);
+}
+aside button {
+  text-align: left;
+  font-weight: 500;
+}
+header,
+.bar,
+.controls,
+.row,
+#ref:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header {
+  font: bold 28px Georgia;
+  letter-spacing: -1px;
+  margin: 0 9px 24px;
+}
+.logo,
+.star {
+  font: 36px Arial;
+  color: var(--orange);
+}
+#new {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 12px;
+}
+h4 {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin: 26px 10px 6px;
+}
+h4,
+#notice,
+#mode,
+#shuffle,
+nav,
+#empty,
+small {
+  color: var(--sub);
+}
+nav {
+  overflow: auto;
+  flex: 1;
+  padding: 2px;
+}
+nav button {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#account {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding-top: 18px;
+}
+main {
+  flex: 1;
+  min-width: 0;
+}
+.bar {
+  padding: 16px 30px;
+}
+#theme,
+#attach,
+#link,
+#save,
+#dismiss,
+#menu,
+#close {
+  font-size: 21px;
+  line-height: 1;
+}
+#mode {
+  margin-left: auto;
+  font-size: 12px;
+  background: var(--rail);
+  border-radius: 30px;
+  padding: 5px 12px;
+}
+#mode:before {
+  content: "●";
+  color: var(--orange);
+  margin-right: 7px;
+}
+section {
+  max-width: 834px;
+  margin: auto;
+  padding: 0 28px 30px;
+}
+#home {
+  text-align: center;
+  padding-top: clamp(16px, 9vh, 130px);
+}
+.star {
+  font-size: 50px;
+}
+h1 {
+  font: normal clamp(34px, 4.5vw, 60px)/1.1 Georgia;
+  letter-spacing: -2px;
+  margin: 12px auto 34px;
+}
+i {
+  color: var(--color);
+}
+#composer {
+  padding: 13px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow:
+    0 6px 26px #3523060b,
+    0 2px 5px #35230609;
+}
+#composer:focus-within {
+  border-color: var(--sub);
+}
+textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 86px;
+  font-size: 16px;
+  outline: none;
+}
+#url {
+  flex: 1;
+}
+#filename {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.controls {
+  gap: 5px;
+  flex-wrap: wrap;
+}
+select {
+  font-size: 13px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  max-width: 150px;
+  padding: 8px 4px;
+}
+#save {
+  margin-left: auto;
+}
+#send {
+  background: var(--orange);
+  color: white;
+  font: 25px/1 Arial;
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
+}
+#notice {
+  text-align: center;
+  font-size: 12px;
+  padding: 10px;
+  min-height: 40px;
+}
+#notice.error {
+  color: var(--color);
+  font-size: 14px;
+}
+.row {
+  justify-content: space-between;
+  margin: 15px 0 9px;
+}
+#shuffle {
+  font-size: 13px;
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+#cards button {
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  font-weight: 600;
+}
+#cards button:hover {
+  transform: translateY(-3px);
+}
+canvas,
+img,
+video,
+audio {
+  display: block;
+  width: 100%;
+  max-height: 56vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+#cards canvas {
+  border-radius: 0;
+}
+#cards span {
+  display: block;
+  padding: 12px;
+}
+#cards span:after {
+  content: "↗";
+  float: right;
+}
+#menu,
+#close,
+[hidden] {
+  display: none !important;
+}
+dialog {
+  width: 410px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: inherit;
+  border-radius: 20px;
+  padding: 24px;
+  max-width: 94vw;
+}
+dialog::backdrop {
+  background: #10100866;
+}
+#dismiss {
+  float: right;
+}
+dialog input,
+article input[type="text"] {
+  width: 100%;
+  border: 1px solid var(--line);
+  margin: 6px 0;
+}
+dialog button,
+article button {
+  background: var(--rail);
+  margin: 4px;
+  overflow-wrap: anywhere;
+}
+dialog h2 {
+  margin: 4px 0 14px;
+}
+article {
+  padding-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+article p {
+  white-space: pre-wrap;
+}
+article label {
+  display: block;
+}
+a {
+  color: var(--color);
+  display: inline-block;
+  padding: 8px;
+}
+.user {
+  background: var(--rail);
+  padding: 12px 18px;
+  border-radius: 18px;
+  margin: 20px 0 20px auto;
+  width: fit-content;
+  max-width: 85%;
+}
+#thread:not(:empty) ~ #composer {
+  position: sticky;
+  bottom: 10px;
+}
+.working {
+  color: var(--color);
+}
+@media (max-width: 900px) {
+  aside {
+    position: fixed;
+    z-index: 3;
+    display: none;
+    box-shadow: 0 0 100px #0004;
+  }
+  aside.open {
+    display: flex;
+  }
+  #menu,
+  #close {
+    display: block !important;
+  }
+  #close {
+    margin-left: auto;
+  }
+}
+@media (max-width: 570px) {
+  section {
+    padding: 0 13px 20px;
+  }
+  .bar {
+    padding: 10px;
+    font-size: 12px;
+  }
+  #home {
+    padding-top: 44px;
+  }
+  #cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #cards button:last-child {
+    display: none;
+  }
+  #cards span {
+    font-size: 12px;
+    padding: 9px;
+  }
+  #composer {
+    padding: 8px;
+  }
+  .controls {
+    gap: 2px;
+  }
+  .controls button {
+    padding: 5px;
+  }
+  select {
+    font-size: 12px;
+    max-width: 84px;
+  }
+  #send {
+    width: 34px;
+    height: 34px;
+  }
+  #link {
+    display: block;
+  }
+  .star {
+    font-size: 40px;
+  }
+}
+@media (min-width: 901px) and (max-height: 790px) {
+  #home {
+    padding-top: 2vh;
+  }
+  h1 {
+    margin: 4px auto 24px;
+  }
+  .row {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 570px) {
+  .controls {
+    display: grid;
+    grid-template-columns:
+      30px 30px minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 0.8fr)
+      30px 36px;
+    gap: 2px;
+  }
+  .controls select {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    padding: 8px 0;
+    font-size: 11px;
+  }
+  #save {
+    grid-column: 6;
+    margin: 0;
+  }
+  #send {
+    grid-column: 7;
+  }
+  #model:has(+ #ratio[hidden]) {
+    grid-column: 4/6;
+  }
+}
+@media (max-width: 365px) {
+  .controls {
+    grid-template-columns: 30px 30px 1fr 1fr 30px 36px;
+    gap: 3px;
+  }
+  #model {
+    grid-row: 1;
+    grid-column: 1/-1;
+  }
+  #model:has(+ #ratio[hidden]) {
+    grid-column: 1/-1;
+  }
+  #save {
+    grid-column: 5;
+  }
+  #send {
+    grid-column: 6;
+  }
+}
+#thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+#mode {
+  max-width: 134px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 7px 10px;
+}
+
+dialog.wide {
+  width: 800px;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: 16px;
+}
+.gallery > div {
+  min-width: 0;
+  padding: 7px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.gallery button:first-child {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: none;
+  display: block;
+}
+.gallery span {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-align: left;
+  padding: 8px;
+}
+.gallery img {
+  height: 156px;
+  background: var(--rail);
+  object-fit: cover;
+}
+.gallery a,
+.gallery button {
+  font-size: 13px;
+}
+.progress {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+}
+.progress:before {
+  content: "";
+  border: 2px solid var(--line);
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress:before {
+    animation: none;
+  }
+}
+@media (max-width: 570px) {
+  #attach {
+    grid-column: 1;
+  }
+  #link {
+    grid-column: 2;
+  }
+  #kind {
+    grid-column: 3;
+  }
+  #model {
+    grid-column: 4;
+  }
+  #ratio {
+    grid-column: 5;
+  }
+  #link[hidden] ~ #kind {
+    grid-column: 2/4;
+  }
+  #attach[hidden] ~ #kind {
+    grid-column: 1/4;
+  }
+}
+@media (max-width: 365px) {
+  #model,
+  #model:has(+ #ratio[hidden]) {
+    grid-column: 1/-1;
+  }
+  #ratio {
+    grid-column: 4;
+  }
+  .bar strong {
+    font-size: 11px;
+  }
+}
+
+/* Keep native select semantics and use the themed picker where supported. */
+.controls select,
+#mode {
+  min-height: 38px;
+  padding: 7px 11px;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  font-weight: 500;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+#mode {
+  font-weight: 600;
+  min-width: 112px;
+}
+.controls select:hover,
+#mode:hover {
+  background: var(--bg);
+  border-color: color-mix(in srgb, var(--ink) 30%, var(--line));
+}
+select:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+  select {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #mode::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex: none;
+    background: var(--orange);
+    border-radius: 50%;
+    margin: 0;
+  }
+  select::picker-icon {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-right: 1.5px solid var(--sub);
+    border-bottom: 1.5px solid var(--sub);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.16s;
+  }
+  select:open::picker-icon {
+    transform: translateY(2px) rotate(225deg);
+  }
+  .controls select:open,
+  #mode:open {
+    border-color: var(--orange);
+    background: var(--paper);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--orange) 14%, transparent);
+  }
+  ::picker(select) {
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 5px;
+    margin-block: 6px;
+    box-shadow:
+      0 10px 32px #2414001a,
+      0 2px 6px #2414000a;
+    min-width: max(146px, anchor-size(width));
+    max-width: min(310px, 90vw);
+    max-height: min(340px, 45dvh);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  select option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-radius: 9px;
+    min-height: 38px;
+    padding: 8px 11px;
+    background: transparent;
+    color: var(--ink);
+    font:
+      500 13px/1.4 "Segoe UI",
+      sans-serif;
+    cursor: pointer;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  select option::checkmark {
+    display: none;
+  }
+  select option:checked {
+    background: color-mix(in srgb, var(--orange) 12%, var(--paper));
+    color: var(--color);
+    font-weight: 600;
+  }
+  select option:checked::after {
+    content: "";
+    width: 5px;
+    height: 10px;
+    flex: none;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+    margin-right: 3px;
+  }
+  select option:enabled:hover {
+    background: var(--rail);
+  }
+  select option:focus-visible {
+    outline: 1px solid var(--orange);
+    outline-offset: -2px;
+  }
+  select option:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+@media (max-width: 570px) {
+  .controls select {
+    padding: 7px 5px;
+    gap: 3px;
+  }
+  #mode {
+    gap: 7px;
+    min-width: 102px;
+    padding: 7px 10px;
+  }
+}
